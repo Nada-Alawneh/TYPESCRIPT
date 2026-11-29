@@ -1,0 +1,71 @@
+.categories,
+.order-status {
+  margin-block: 1rem;
+}
+
+.categories button {
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.product-card img {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 1rem;
+}
+
+.product-info h3 {
+  margin-top: 0;
+}
+
+.price,
+.availability,
+.premium-label {
+  font-weight: 700;
+}
+
+.discount-card {
+  background-color: #fff7dc;
+}
+
+.available-card .availability {
+  color: green;
+}
+
+.unavailable-card .availability {
+  color: #9b2424;
+}
+
+.premium-card {
+  border-color: #7b32a5;
+}
+
+.premium-card .premium-label {
+  color: #7b32a5;
+}
+
+button {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.4rem;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+}

@@ -1,0 +1,13 @@
+<div>
+{{productName}} - ${{productPrice}}
+  <p>{{productDescription}}</p>
+  <p>{{ isAvailable ? 'Available' : 'Out of Stock' }}</p>
+
+  <p>
+  Quantity:
+  <button type="button" (click)="decreaseQuantity()">−</button>
+  {{ quantity() }}
+  <button type="button" (click)="increaseQuantity()">+ </button>
+  <button type="button" (click)="addToCart()">Add to Cart</button>
+
+</div>

@@ -1,0 +1,76 @@
+<section class="categories" aria-labelledby="categories-heading">
+  <h3 id="categories-heading">Product Categories</h3>
+  <button type="button" (click)="selectedCategory = 'All Products'">All Products</button>
+  <button type="button" (click)="selectedCategory = 'Electronics'">Electronics</button>
+  <button type="button" (click)="selectedCategory = 'Accessories'">Accessories</button>
+
+  @if (selectedCategory == 'All Products') {
+    <p>Showing all products.</p>
+  } @else if (selectedCategory == 'Electronics') {
+    <p>Showing electronics products.</p>
+  } @else if (selectedCategory == 'Accessories') {
+    <p>Showing accessories products.</p>
+  }
+</section>
+
+<div class="product-grid">
+  @for (item of products; track item.id) {
+    <article class="product-card" [ngClass]="{
+      'discount-card': item.discount > 0,
+      'available-card': item.isAvailable,
+      'unavailable-card': !item.isAvailable,
+      'premium-card': item.price > 500
+    }" [ngStyle]="{ 'opacity': item.isAvailable ? 1 : 0.7 }">
+      <img [src]="item.image" [alt]="item.name">
+      <div class="product-info">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.category }}</p>
+        <p class="price" [ngStyle]="{
+          'color': item.discount > 0 ? 'red' : 'black',
+          'font-size': item.price > 500 ? '32px' : '16px'
+        }">{{ item.price }} JD</p>
+
+        @if (item.isAvailable) {
+          <p class="availability">Available</p>
+        } @else {
+          <p class="availability">Out of Stock</p>
+        }
+
+        @if (item.discount > 0) {
+          <p>Special Offer: {{ item.discount }}%</p>
+        } @else {
+          <p>No Discount</p>
+        }
+
+        @if (item.price > 500) {
+          <p class="premium-label">Premium Product</p>
+        }
+
+        @if (item.isAvailable) {
+          <button type="button" (click)="buyNow(item.name)">Buy Now</button>
+        }
+      </div>
+    </article>
+  }
+</div>
+
+<section class="order-status" aria-labelledby="order-heading">
+  <h3 id="order-heading">Order Status</h3>
+  @switch (orderStatus) {
+    @case ('Pending') {
+      <p>Your order is waiting for confirmation.</p>
+    }
+    @case ('Processing') {
+      <p>Your order is being prepared.</p>
+    }
+    @case ('Shipped') {
+      <p>Your order has been shipped.</p>
+    }
+    @case ('Delivered') {
+      <p>Your order has been delivered.</p>
+    }
+    @default {
+      <p>Unknown Order Status</p>
+    }
+  }
+</section>
