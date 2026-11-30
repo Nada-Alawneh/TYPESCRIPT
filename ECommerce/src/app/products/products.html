@@ -1,0 +1,23 @@
+<h1>Products</h1>
+
+@for (product of products; track product.id) {
+  <div>
+    <br><img [src]="product.image" [alt]="product.name" width="150">
+
+    <h2>{{ product.name }}</h2>
+    <p>Price: {{ product.price }}</p>
+    <p>Category: {{ product.category }}</p>
+
+    @if (product.available) {
+      <p>Available</p>
+    } @else {
+      <p>Out of stock</p>
+    }
+
+    @if (product.discount) {
+      <p>Discount: {{ product.discount }}%</p>
+    }
+
+    <a [routerLink]="['/products', product.id]">View Details</a>
+  </div>
+}

@@ -1,0 +1,12 @@
+nav {
+  background-color: lightblue;
+  padding: 10px;
+}
+
+nav a {
+  margin-right: 15px;
+}
+
+.active {
+  font-weight: bold;
+}
