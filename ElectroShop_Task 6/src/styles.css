@@ -1,0 +1,27 @@
+body {
+  margin: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+.overview {
+  padding: 12px;
+  background-color: #eef4fb;
+}
+
+form label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+form input:not([type="checkbox"]),
+form textarea {
+  display: block;
+}
+
+button {
+  margin-inline-start: 8px;
+}
