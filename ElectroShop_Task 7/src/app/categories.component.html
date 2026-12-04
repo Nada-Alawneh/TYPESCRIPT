@@ -1,0 +1,35 @@
+<h1>Categories</h1>
+<div class="category-list" aria-label="Product categories">
+  @for (category of categories; track category) {
+    <button type="button" (click)="selectCategory(category)"
+      [ngClass]="{ 'selected': selectedCategory === category }"
+      [attr.aria-pressed]="selectedCategory === category">
+      {{ category | titlecase }} ({{ countProducts(category) }})
+    </button>
+  }
+</div>
+
+@switch (selectedCategory) {
+  @case ('Laptops') { <p>Find a laptop for work, study, or play.</p> }
+  @case ('Smartphones') { <p>Explore our latest smartphones.</p> }
+  @case ('Accessories') { <p>Find accessories for your devices.</p> }
+  @case ('Gaming') { <p>Discover gaming products.</p> }
+  @case ('Home Appliances') { <p>Explore home appliances.</p> }
+  @default { <p>Explore products in this category.</p> }
+}
+
+@if (selectedProducts.length === 0) {
+  <p>No products in this category.</p>
+} @else {
+  <div class="grid">
+    @for (product of selectedProducts; track product.id) {
+      <article class="card">
+        <img [src]="product.image" [alt]="product.name">
+        <h2>{{ product.name }}</h2>
+        <p class="price">{{ product.price | currency:'JOD':'JOD ':'1.2-2' }}</p>
+        <p>Discount: {{ product.discount | percent }}</p>
+        <a class="button" [routerLink]="['/products', product.id]">View Details</a>
+      </article>
+    }
+  </div>
+}

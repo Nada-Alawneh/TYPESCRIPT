@@ -1,0 +1,29 @@
+<section class="welcome">
+  <h1>{{ 'welcome to' | titlecase }} ElectroShop</h1>
+  <p>Explore electronics for work, play, and everyday life.</p>
+  <a class="button" routerLink="/products">Browse Products</a>
+</section>
+
+<section aria-labelledby="statistics">
+  <h2 id="statistics">Shopping Statistics</h2>
+  <div class="stats">
+    <div><strong>{{ products.length }}</strong><span>Total Products</span></div>
+    <div><strong>{{ availableCount }}</strong><span>Available Products</span></div>
+    <div><strong>{{ discountedCount }}</strong><span>Discounted Products</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="featured">
+  <h2 id="featured">Featured Products</h2>
+  <div class="grid">
+    @for (product of products | slice:0:4; track product.id) {
+      <article class="card">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name }}</h3>
+        <p class="price">{{ product.price | currency:'JOD':'JOD ':'1.2-2' }}</p>
+        <p>Discount: {{ product.discount | percent }}</p>
+        <a class="button" [routerLink]="['/products', product.id]">View Details</a>
+      </article>
+    }
+  </div>
+</section>
