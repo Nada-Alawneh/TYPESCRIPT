@@ -1,0 +1,6 @@
+<h1>Product Categories</h1>
+<div class="category-list">
+  @for (category of categories; track category.slug) {
+    <a class="button" [routerLink]="['/categories', category.slug]">{{ category.name }}</a>
+  }
+</div>

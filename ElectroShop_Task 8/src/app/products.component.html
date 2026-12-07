@@ -1,0 +1,26 @@
+<h1>{{ heading }}</h1>
+@if (status()) {
+  <p role="status">{{ status() }}</p>
+}
+<div class="grid">
+  @for (product of products(); track product.id) {
+    <article class="card">
+      <img [src]="product.thumbnail" [alt]="product.title" loading="lazy">
+      <h2>{{ product.title }}</h2>
+      @if (product.discountPercentage) {
+        <p>
+          <del>{{ product.price | currency }}</del>
+          <strong> {{ productService.salePrice(product) | currency }}</strong>
+        </p>
+        <p class="badge">{{ product.discountPercentage }}% off</p>
+      } @else {
+        <p class="price">{{ product.price | currency }}</p>
+      }
+      @if (!offers) {
+        <p>{{ product.category | titlecase }} · {{ product.brand || 'Brand unavailable' }}</p>
+        <p>Rating {{ product.rating }} / 5</p>
+      }
+      <a class="button" [routerLink]="['/products', product.id]">View Details</a>
+    </article>
+  }
+</div>

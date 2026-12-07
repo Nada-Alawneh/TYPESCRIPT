@@ -1,0 +1,37 @@
+<h1>Shopping Cart</h1>
+@if (cart.items.length) {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Product</th><th>Unit Price</th><th>Quantity</th><th>Subtotal</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        @for (item of cart.items; track item.product.id) {
+          <tr>
+            <td><a [routerLink]="['/products', item.product.id]">{{ item.product.title }}</a></td>
+            <td>{{ cart.unitPrice(item) | currency }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ cart.subtotal(item) | currency }}</td>
+            <td>
+              <div class="actions">
+                <button type="button" (click)="cart.decrease(item)"
+                  [disabled]="cart.submitting || item.quantity === 1"
+                  [attr.aria-label]="'Decrease quantity of ' + item.product.title">−</button>
+                <button type="button" (click)="cart.increase(item)"
+                  [disabled]="cart.submitting || (item.product.stock !== undefined && item.quantity >= item.product.stock)"
+                  [attr.aria-label]="'Increase quantity of ' + item.product.title">+</button>
+                <button type="button" (click)="cart.remove(item)" [disabled]="cart.submitting"
+                  [attr.aria-label]="'Remove ' + item.product.title">Remove</button>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="price">Grand total: {{ cart.total() | currency }}</p>
+  <a class="button" routerLink="/checkout">Checkout</a>
+} @else {
+  <p>Your cart is empty.</p>
+  <a class="button" routerLink="/products">Browse Products</a>
+}
