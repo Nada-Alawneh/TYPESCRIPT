@@ -1,0 +1,46 @@
+<h1>Update Product</h1>
+<p><a routerLink="/product-management">Back to Product Management</a></p>
+
+@if (product(); as item) {
+  @if (changes; as fields) {
+    <form class="card checkout" #updateForm="ngForm" (ngSubmit)="updateProduct(updateForm)">
+      <img class="product-thumbnail" [src]="item.thumbnail" [alt]="item.title">
+      <p>Product ID: {{ item.id }}</p>
+      @if (message()) { <p class="in-stock" role="status">{{ message() }}</p> }
+      @if (error()) { <p class="out-of-stock" role="alert">{{ error() }}</p> }
+
+      <fieldset class="product-fields" [disabled]="saving()">
+        <label for="title">Product Name</label>
+        <input id="title" name="title" [(ngModel)]="fields.title" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" [(ngModel)]="fields.description" rows="3" required></textarea>
+
+        <label for="price">Price</label>
+        <input id="price" name="price" type="number" min="0" step="0.01" [(ngModel)]="fields.price" required>
+
+        <label for="brand">Brand</label>
+        <input id="brand" name="brand" [(ngModel)]="fields.brand">
+
+        <label for="category">Category</label>
+        <input id="category" name="category" [(ngModel)]="fields.category" required>
+
+        <label for="stock">Stock Quantity</label>
+        <input id="stock" name="stock" type="number" min="0" step="1" [(ngModel)]="fields.stock" required>
+
+        <label for="discount">Discount Percentage</label>
+        <input id="discount" name="discount" type="number" min="0" max="100" step="0.01"
+          [(ngModel)]="fields.discountPercentage" required>
+
+        <label for="image">Product Image URL</label>
+        <input id="image" name="image" type="text" pattern="https?://\S+" [(ngModel)]="fields.thumbnail" required>
+      </fieldset>
+
+      <button class="button" type="submit" [disabled]="updateForm.invalid || saving()">
+        {{ saving() ? 'Updating...' : 'Update Product' }}
+      </button>
+    </form>
+  }
+} @else {
+  <p role="status">{{ status() }}</p>
+}

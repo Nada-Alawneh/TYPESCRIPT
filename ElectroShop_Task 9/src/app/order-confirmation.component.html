@@ -1,0 +1,19 @@
+<h1>Order Confirmation</h1>
+@if (order; as purchase) {
+  <section class="card">
+    <h2>Order submitted successfully!</h2>
+    <p>Order ID: {{ purchase.id }}</p>
+    <p>Customer: {{ purchase.customer.name }}</p>
+    <p>Delivery address: {{ purchase.customer.address }}</p>
+    <h2>Ordered Products</h2>
+    <ul>
+      @for (item of purchase.items; track item.product.id) {
+        <li>{{ item.product.title }} × {{ item.quantity }}</li>
+      }
+    </ul>
+    <p class="price">Total amount: {{ purchase.total | currency }}</p>
+  </section>
+} @else {
+  <p>There is no confirmed order in this session.</p>
+}
+<p><a class="button" routerLink="/products">Continue Shopping</a></p>

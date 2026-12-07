@@ -1,0 +1,38 @@
+@if (product(); as item) {
+  <h1>{{ item.title }}</h1>
+  <article class="details">
+    <img [src]="item.images[0] || item.thumbnail" [alt]="item.title">
+    <div>
+      <p>{{ item.description }}</p>
+      <p>Brand: {{ item.brand || 'Unavailable' }}</p>
+      <p>Category: {{ item.category | titlecase }}</p>
+      <p>Rating: {{ item.rating }} / 5</p>
+      @if (item.stock !== undefined) {
+        <p>Available stock: {{ item.stock }}</p>
+      }
+      @if (item.discountPercentage) {
+        <p>Original price: <del>{{ item.price | currency }}</del></p>
+        <p class="price">{{ productService.salePrice(item) | currency }} · {{ item.discountPercentage }}% off</p>
+      } @else {
+        <p class="price">{{ item.price | currency }}</p>
+      }
+      @if (item.sku || item.weight !== undefined || item.dimensions || item.warrantyInformation) {
+        <h2>Specifications</h2>
+        @if (item.sku) { <p>SKU: {{ item.sku }}</p> }
+        @if (item.weight !== undefined) { <p>Weight: {{ item.weight }}</p> }
+        @if (item.dimensions; as size) {
+          <p>Dimensions: {{ size.width }} × {{ size.height }} × {{ size.depth }}</p>
+        }
+        @if (item.warrantyInformation) { <p>Warranty: {{ item.warrantyInformation }}</p> }
+      }
+      <div class="actions">
+        <button class="button" type="button" (click)="addToCart(item)" [disabled]="item.stock === 0">Add to Cart</button>
+        <a routerLink="/cart">View Cart</a>
+      </div>
+      <p role="status">{{ cartMessage }}</p>
+    </div>
+  </article>
+} @else {
+  <p role="status">{{ status() }}</p>
+}
+<p><a routerLink="/products">Back to Products</a></p>

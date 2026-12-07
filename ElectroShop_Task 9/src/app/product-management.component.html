@@ -1,0 +1,53 @@
+<h1>Product Management</h1>
+<p>Review, edit, or delete products from the DummyJSON catalog.</p>
+@if (message()) { <p class="in-stock" role="status">{{ message() }}</p> }
+@if (status()) { <p role="status">{{ status() }}</p> }
+
+@if (products().length) {
+  <p>{{ products().length }} products</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Image</th>
+          <th scope="col">ID</th>
+          <th scope="col">Product Name</th>
+          <th scope="col">Brand</th>
+          <th scope="col">Category</th>
+          <th scope="col">Price</th>
+          <th scope="col">Stock</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products(); track product.id) {
+          <tr>
+            <td><img class="product-thumbnail" [src]="product.thumbnail" [alt]="product.title" loading="lazy"></td>
+            <td>{{ product.id }}</td>
+            <td>{{ product.title }}</td>
+            <td>{{ product.brand || 'Unavailable' }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ product.price | currency }}</td>
+            <td>{{ product.stock ?? 'Unavailable' }}</td>
+            <td>
+              <div class="actions">
+                <a class="button" [routerLink]="['/product-management', product.id, 'edit']">Edit Product</a>
+                <button type="button" (click)="selectForDelete(product)" [disabled]="deleting()">Delete Product</button>
+              </div>
+              @if (selectedProduct?.id === product.id) {
+                <p>Delete {{ product.title }}?</p>
+                <div class="actions">
+                  <button type="button" (click)="confirmDelete(product)" [disabled]="deleting()">
+                    {{ deleting() ? 'Deleting...' : 'Confirm Delete' }}
+                  </button>
+                  <button type="button" (click)="selectedProduct = undefined" [disabled]="deleting()">Cancel</button>
+                </div>
+                @if (error()) { <p class="out-of-stock" role="alert">{{ error() }}</p> }
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
